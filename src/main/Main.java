@@ -17,7 +17,5 @@ public class Main {
                 CSVLoader.loadCSV("data/inshihub-official-past-exams.csv", PastExam.class);
         List<University> universities =
                 CSVLoader.loadCSV("data/universities.csv", University.class);
-
-        
     }
 }
