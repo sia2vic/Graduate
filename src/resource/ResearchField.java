@@ -1,101 +1,51 @@
 package resource;
 
-
 public class ResearchField {
 
-    private String slug;
-    private String nameJa;
-    private String nameEn;
-    private int universityCount;
-    private int labCount;
-    private long totalWorks5y;
-    private long totalKakenGrants5y;
-    private String url;
+	private String slug;
+	private String name_ja;
+	private String name_en;
+	private int university_count;
+	private int lab_count;
+	private long total_works_5y;
+	private long total_kaken_grants_5y;
+	private String inshihub_url;
 
-    // コンストラクタ
-    public ResearchField(
-            String slug,
-            String nameJa,
-            String nameEn,
-            int universityCount,
-            int labCount,
-            long totalWorks5y,
-            long totalKakenGrants5y,
-            String url) {
+	// コンストラクタ
+	public ResearchField() {
+	};
 
-        this.slug = slug;
-        this.nameJa = nameJa;
-        this.nameEn = nameEn;
-        this.universityCount = universityCount;
-        this.labCount = labCount;
-        this.totalWorks5y = totalWorks5y;
-        this.totalKakenGrants5y = totalKakenGrants5y;
-        this.url = url;
-    }
+	// Getter
+	public String getNameJa() {
+	    return name_ja;
+	}
 
-    // Getter
-    public String getSlug() {
-        return slug;
-    }
+	public String getNameEn() {
+	    return name_en;
+	}
 
-    public String getNameJa() {
-        return nameJa;
-    }
+	public int getUniversityCount() {
+	    return university_count;
+	}
 
-    public String getNameEn() {
-        return nameEn;
-    }
+	public int getLabCount() {
+	    return lab_count;
+	}
 
-    public int getUniversityCount() {
-        return universityCount;
-    }
+	public long getTotalWorks5y() {
+	    return total_works_5y;
+	}
 
-    public int getLabCount() {
-        return labCount;
-    }
+	public long getTotalKakenGrants5y() {
+	    return total_kaken_grants_5y;
+	}
 
-    public long getTotalWorks5y() {
-        return totalWorks5y;
-    }
+	public String getUrl() {
+	    return inshihub_url;
+	}
 
-    public long getTotalKakenGrants5y() {
-        return totalKakenGrants5y;
-    }
-
-    public String getUrl() {
-        return url;
-    }
-
-    // Setter
-    public void setSlug(String slug) {
-        this.slug = slug;
-    }
-
-    public void setNameJa(String nameJa) {
-        this.nameJa = nameJa;
-    }
-
-    public void setNameEn(String nameEn) {
-        this.nameEn = nameEn;
-    }
-
-    public void setUniversityCount(int universityCount) {
-        this.universityCount = universityCount;
-    }
-
-    public void setLabCount(int labCount) {
-        this.labCount = labCount;
-    }
-
-    public void setTotalWorks5y(long totalWorks5y) {
-        this.totalWorks5y = totalWorks5y;
-    }
-
-    public void setTotalKakenGrants5y(long totalKakenGrants5y) {
-        this.totalKakenGrants5y = totalKakenGrants5y;
-    }
-
-    public void setUrl(String url) {
-        this.url = url;
-    }
+	// Setter
+	public void setNameJa(String nameJa) {
+	    this.name_ja = nameJa;
+	}
 }
