@@ -1,17 +1,15 @@
 package resource;
 
+
 public class ResearchField {
 
     private String slug;
     private String nameJa;
     private String nameEn;
-
     private int universityCount;
     private int labCount;
-
     private long totalWorks5y;
     private long totalKakenGrants5y;
-
     private String url;
 
     // コンストラクタ
@@ -66,5 +64,38 @@ public class ResearchField {
 
     public String getUrl() {
         return url;
+    }
+
+    // Setter
+    public void setSlug(String slug) {
+        this.slug = slug;
+    }
+
+    public void setNameJa(String nameJa) {
+        this.nameJa = nameJa;
+    }
+
+    public void setNameEn(String nameEn) {
+        this.nameEn = nameEn;
+    }
+
+    public void setUniversityCount(int universityCount) {
+        this.universityCount = universityCount;
+    }
+
+    public void setLabCount(int labCount) {
+        this.labCount = labCount;
+    }
+
+    public void setTotalWorks5y(long totalWorks5y) {
+        this.totalWorks5y = totalWorks5y;
+    }
+
+    public void setTotalKakenGrants5y(long totalKakenGrants5y) {
+        this.totalKakenGrants5y = totalKakenGrants5y;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
     }
 }
