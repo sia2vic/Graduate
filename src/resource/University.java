@@ -1,5 +1,6 @@
 package resource;
 
+
 public class University {
 
     private String slug;
