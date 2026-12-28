@@ -8,7 +8,7 @@ public class InputListener {
 
 	String getIOStream() {
 		line = scanner.nextLine();
-
+		scanner.close();
 		return line;
 	}
 }
