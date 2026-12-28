@@ -2,7 +2,7 @@ package resource;
 
 public class ResearchField {
 
-	private String slug;
+	//private String slug;
 	private String name_ja;
 	private String name_en;
 	private int university_count;
