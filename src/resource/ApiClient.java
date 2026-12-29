@@ -1,4 +1,3 @@
-
 package resource;
 
 import java.net.URI;
