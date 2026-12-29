@@ -2,7 +2,10 @@ package main;
 
 import java.util.List;
 
+import com.google.gson.JsonObject;
+
 import resource.CSVLoader;
+import resource.GraduateSchoolLoader;
 import resource.InputListener;
 import resource.PastExam;
 import resource.ResearchField;
@@ -16,6 +19,17 @@ public class Main {
 		List<ResearchField> researchFields = CSVLoader.loadCSV("data/research-fields.csv", ResearchField.class);
 		List<PastExam> pastExams = CSVLoader.loadCSV("data/inshihub-official-past-exams.csv", PastExam.class);
 		List<University> universities = CSVLoader.loadCSV("data/universities.csv", University.class);
+		try {
+            GraduateSchoolLoader loader =
+                    new GraduateSchoolLoader();
+
+            JsonObject json = loader.load();
+
+            System.out.println(json);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
 
 		//inputから大学院で研究したい分野を入力(曖昧でもいい）
 		InputListener input = new InputListener();
