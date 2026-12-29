@@ -6,6 +6,7 @@ import resource.CSVLoader;
 import resource.InputListener;
 import resource.PastExam;
 import resource.ResearchField;
+import resource.ResearchFieldMatcher;
 import resource.University;
 
 public class Main {
@@ -25,5 +26,10 @@ public class Main {
         		+ "対策すべき過去問が表示され、参考書がおすすめされます。");
         
         System.out.println("入力された分野:" + field);
+        List<ResearchField> rfs = new ResearchFieldMatcher().search(researchFields, "AIを使った構文解析");
+        for(ResearchField rf:rfs)  {
+        	System.out.println(rf.getNameJa());
+        }
+        
     }
 }
