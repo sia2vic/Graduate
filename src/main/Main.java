@@ -2,9 +2,8 @@ package main;
 
 import java.util.List;
 
-import com.google.gson.JsonObject;
-
 import resource.CSVLoader;
+import resource.GraduateSchool;
 import resource.GraduateSchoolLoader;
 import resource.InputListener;
 import resource.PastExam;
@@ -23,9 +22,9 @@ public class Main {
             GraduateSchoolLoader loader =
                     new GraduateSchoolLoader();
 
-            JsonObject json = loader.load();
+            List<GraduateSchool> graduateSchools = loader.load();
 
-            System.out.println(json);
+            System.out.println(graduateSchools);
 
         } catch (Exception e) {
             e.printStackTrace();
