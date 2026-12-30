@@ -7,7 +7,8 @@ public class Recommend {
 
 	}
 
-	public List<?> ranking() {
+	public List<?> ranking(List<?> l1, List<?> l2) {
+		
 		return null;
 	}
 
