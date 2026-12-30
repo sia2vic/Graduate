@@ -6,6 +6,7 @@ import resource.CSVLoader;
 import resource.GraduateSchool;
 import resource.GraduateSchoolLoader;
 import resource.InputListener;
+import resource.LabMatcher;
 import resource.PastExam;
 import resource.ResearchField;
 import resource.ResearchFieldMatcher;
@@ -13,36 +14,63 @@ import resource.University;
 
 public class Main {
 
-	public static void main(String[] args) {
+    public static void main(String[] args) {
 
-		List<ResearchField> researchFields = CSVLoader.loadCSV("data/research-fields.csv", ResearchField.class);
-		List<PastExam> pastExams = CSVLoader.loadCSV("data/inshihub-official-past-exams.csv", PastExam.class);
-		List<University> universities = CSVLoader.loadCSV("data/universities.csv", University.class);
-		try {
-            GraduateSchoolLoader loader =
-                    new GraduateSchoolLoader();
+        // CSVデータの読み込み
+        List<ResearchField> researchFields =
+                CSVLoader.loadCSV("data/research-fields.csv",
+                        ResearchField.class);
 
-            List<GraduateSchool> graduateSchools = loader.load();
+        List<PastExam> pastExams =
+                CSVLoader.loadCSV("data/inshihub-official-past-exams.csv",
+                        PastExam.class);
 
-            System.out.println(graduateSchools);
+        List<University> universities =
+                CSVLoader.loadCSV("data/universities.csv",
+                        University.class);
+
+        // 大学院JSONの読み込み
+        List<GraduateSchool> graduateSchools;
+
+        try {
+            GraduateSchoolLoader loader = new GraduateSchoolLoader();
+            graduateSchools = loader.load();
 
         } catch (Exception e) {
             e.printStackTrace();
+            return;
         }
 
-		//inputから大学院で研究したい分野を入力(曖昧でもいい）
-		InputListener input = new InputListener();
-		String field = input.getIOStream("興味のある分野を入力すると、それにあった研究室や、"
-				+ "対策すべき過去問が表示され、参考書がおすすめされます。");
+        // ユーザー入力
+        InputListener input = new InputListener();
 
-		System.out.println("入力された分野:" + field);
-		List<ResearchField> rfs = new ResearchFieldMatcher().search(researchFields, field);
+        String field = input.getIOStream(
+                "興味のある分野を入力すると、それにあった研究室や、"
+                + "対策すべき過去問が表示され、参考書がおすすめされます。"
+        );
 
-		System.out.println("一致した研究分野：");
+        System.out.println("入力された分野: " + field);
 
-		for (ResearchField rf : rfs) {
-			System.out.println(rf.getNameJa());
-		}
-		System.out.println("終了");
-	}
+        // 研究分野の検索
+        List<ResearchField> rfs =
+                new ResearchFieldMatcher().search(researchFields, field);
+
+        System.out.println("一致した研究分野：");
+
+        for (ResearchField rf : rfs) {
+            System.out.println(rf.getNameJa());
+        }
+
+        // 大学院の検索
+        List<GraduateSchool> recommended =
+                new LabMatcher(graduateSchools).search(rfs);
+
+        System.out.println("おすすめの大学院：");
+
+        for (GraduateSchool g : recommended) {
+            System.out.println(g);
+        }
+
+        System.out.println("終了");
+    }
 }

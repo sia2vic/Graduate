@@ -61,6 +61,14 @@ public class GraduateSchool {
         public int getCount() {
             return count;
         }
+        @Override
+        public String toString() {
+            return "Theme{" +
+                    "slug='" + slug + '\'' +
+                    ", label='" + label + '\'' +
+                    ", count=" + count +
+                    '}';
+        }
     }
 
     public static class Admission {
@@ -76,5 +84,32 @@ public class GraduateSchool {
         public String getEnglishHeading() {
             return englishHeading;
         }
+        @Override
+        public String toString() {
+            return "Admission{" +
+                    "url='" + url + '\'' +
+                    ", schedule=" + schedule +
+                    ", englishHeading='" + englishHeading + '\'' +
+                    ", updatedAt='" + updatedAt + '\'' +
+                    '}';
+        }
+    }
+    @Override
+    public String toString() {
+        return "GraduateSchool{" +
+                "key='" + key + '\'' +
+                ", universityName='" + universityName + '\'' +
+                ", universitySlug='" + universitySlug + '\'' +
+                ", departmentName='" + departmentName + '\'' +
+                ", subjectName='" + subjectName + '\'' +
+                ", years=" + years +
+                ", taggedProblemCount=" + taggedProblemCount +
+                ", themes=" + themes +
+                ", hubUrl='" + hubUrl + '\'' +
+                ", productUrl='" + productUrl + '\'' +
+                ", priceJpy=" + priceJpy +
+                ", officialPastExamUrl='" + officialPastExamUrl + '\'' +
+                ", admission=" + admission +
+                '}';
     }
 }
