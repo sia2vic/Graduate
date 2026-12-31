@@ -8,6 +8,7 @@ import resource.GraduateSchoolLoader;
 import resource.InputListener;
 import resource.LabMatcher;
 import resource.PastExam;
+import resource.Recommend;
 import resource.ResearchField;
 import resource.ResearchFieldMatcher;
 import resource.University;
@@ -63,14 +64,23 @@ public class Main {
 
         // 大学院の検索
         List<GraduateSchool> recommended =
-                new LabMatcher(graduateSchools).search(rfs);
-
+                new Recommend().ranking(new LabMatcher(graduateSchools).search(rfs), rfs);
+        
+        
+        
         System.out.println("おすすめの大学院：");
 
-        for (GraduateSchool g : recommended) {
-            System.out.println(g);
-        }
+        int rank = 1;
 
+        for (GraduateSchool g : recommended) {
+            System.out.println(
+                    rank + "位：" +
+                    g.getUniversityName() + " " +
+                    g.getDepartmentName() + " " +
+                    g.getSubjectName()
+            );
+            rank++;
+        }
         System.out.println("終了");
     }
 }
