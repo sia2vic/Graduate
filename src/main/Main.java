@@ -83,7 +83,14 @@ public class Main {
 		List<LabCandidate> labs = recommend.rankingLabs(projects, field);
 		RecommendationDisplay display = new RecommendationDisplay();
 		System.out.println("おすすめの研究室候補：");
-		display.showLabInformation(labs);
-		System.out.println("終了");
-	}
+        try {
+            List<resource.LabRecommendation> recommendations =
+                    recommend.recommendBooks(labs, graduateSchools, field);
+            display.showRecommendations(recommendations);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println("書籍検索を中断しました。");
+        }
+        System.out.println("終了");
+    }
 }
