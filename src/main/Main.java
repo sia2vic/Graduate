@@ -1,86 +1,89 @@
 package main;
 
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import resource.CSVLoader;
 import resource.GraduateSchool;
 import resource.GraduateSchoolLoader;
 import resource.InputListener;
-import resource.LabMatcher;
+import resource.KakenClient;
+import resource.LabCandidate;
 import resource.PastExam;
 import resource.Recommend;
+import resource.RecommendationDisplay;
 import resource.ResearchField;
 import resource.ResearchFieldMatcher;
+import resource.ResearchProject;
 import resource.University;
 
 public class Main {
 
-    public static void main(String[] args) {
+	public static void main(String[] args) {
 
-        // CSVデータの読み込み
-        List<ResearchField> researchFields =
-                CSVLoader.loadCSV("data/research-fields.csv",
-                        ResearchField.class);
+		// CSVデータの読み込み
+		List<ResearchField> researchFields = CSVLoader.loadCSV("data/research-fields.csv",
+				ResearchField.class);
 
-        List<PastExam> pastExams =
-                CSVLoader.loadCSV("data/inshihub-official-past-exams.csv",
-                        PastExam.class);
+		List<PastExam> pastExams = CSVLoader.loadCSV("data/inshihub-official-past-exams.csv",
+				PastExam.class);
 
-        List<University> universities =
-                CSVLoader.loadCSV("data/universities.csv",
-                        University.class);
+		List<University> universities = CSVLoader.loadCSV("data/universities.csv",
+				University.class);
 
-        // 大学院JSONの読み込み
-        List<GraduateSchool> graduateSchools;
+		// 大学院JSONの読み込み
+		List<GraduateSchool> graduateSchools;
 
-        try {
-            GraduateSchoolLoader loader = new GraduateSchoolLoader();
-            graduateSchools = loader.load();
+		try {
+			GraduateSchoolLoader loader = new GraduateSchoolLoader();
+			graduateSchools = loader.load();
 
-        } catch (Exception e) {
-            e.printStackTrace();
-            return;
-        }
+		} catch (Exception e) {
+			e.printStackTrace();
+			return;
+		}
 
-        // ユーザー入力
-        InputListener input = new InputListener();
+		// ユーザー入力
+		InputListener input = new InputListener();
 
-        String field = input.getIOStream(
-                "興味のある分野を入力すると、それにあった研究室や、"
-                + "対策すべき過去問が表示され、参考書がおすすめされます。"
-        );
+		String field = input.getIOStream(
+				"興味のある分野を入力すると、それにあった研究室や、"
+						+ "対策すべき過去問が表示され、参考書がおすすめされます。");
 
-        System.out.println("入力された分野: " + field);
+		System.out.println("入力された分野: " + field);
 
-        // 研究分野の検索
-        List<ResearchField> rfs =
-                new ResearchFieldMatcher().search(researchFields, field);
+		// 研究分野の検索
+		List<ResearchField> rfs = new ResearchFieldMatcher().search(researchFields, field);
 
-        System.out.println("一致した研究分野：");
+		System.out.println("一致した研究分野：");
 
-        for (ResearchField rf : rfs) {
-            System.out.println(rf.getNameJa());
-        }
+		for (ResearchField rf : rfs) {
+			System.out.println(rf.getNameJa());
+		}
 
-        // 大学院の検索
-        List<GraduateSchool> recommended =
-                new Recommend().ranking(new LabMatcher(graduateSchools).search(rfs), rfs);
-        
-        
-        
-        System.out.println("おすすめの大学院：");
+		// KAKENから研究課題を取得
+		List<ResearchProject> projects = new ArrayList<>();
+		try {
+			KakenClient client = new KakenClient();
+			if (!field.isBlank()) {
+				projects = client.search(field);
+			}
 
-        int rank = 1;
+		} catch (IOException e) {
+			System.out.println(e.getMessage());
 
-        for (GraduateSchool g : recommended) {
-            System.out.println(
-                    rank + "位：" +
-                    g.getUniversityName() + " " +
-                    g.getDepartmentName() + " " +
-                    g.getSubjectName()
-            );
-            rank++;
-        }
-        System.out.println("終了");
-    }
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			System.out.println("検索を中断しました。");
+		}
+
+		// 研究代表者ごとにまとめて順位付け
+		Recommend recommend = new Recommend();
+		List<LabCandidate> labs = recommend.rankingLabs(projects, field);
+		RecommendationDisplay display = new RecommendationDisplay();
+		System.out.println("おすすめの研究室候補：");
+		display.showLabInformation(labs);
+		System.out.println("終了");
+	}
 }

@@ -12,26 +12,26 @@ import com.google.gson.reflect.TypeToken;
 
 public class GraduateSchoolLoader {
 
-    private static final String FILE_PATH =
-            "data/graduate-schools.json";
+	private static final String FILE_PATH = "data/graduate-schools.json";
 
-    public List<GraduateSchool> load() throws IOException {
+	public List<GraduateSchool> load() throws IOException {
 
-        // JSONファイルを読み込む
-        try (FileReader reader = new FileReader(FILE_PATH)) {
+		// JSONファイルを読み込む
+		try (FileReader reader = new FileReader(FILE_PATH)) {
 
-            // JSONをJsonObjectに変換
-            JsonObject json = JsonParser.parseReader(reader)
-                    .getAsJsonObject();
+			// JSONをJsonObjectに変換
+			JsonObject json = JsonParser.parseReader(reader)
+					.getAsJsonObject();
 
-            // subjectsを取得
-            var subjects = json.getAsJsonArray("subjects");
+			// subjectsを取得
+			var subjects = json.getAsJsonArray("subjects");
 
-            // List<GraduateSchool>の型情報を取得
-            Type type = new TypeToken<List<GraduateSchool>>() {}.getType();
+			// List<GraduateSchool>の型情報を取得
+			Type type = new TypeToken<List<GraduateSchool>>() {
+			}.getType();
 
-            // JSONをList<GraduateSchool>に変換
-            return new Gson().fromJson(subjects, type);
-        }
-    }
+			// JSONをList<GraduateSchool>に変換
+			return new Gson().fromJson(subjects, type);
+		}
+	}
 }

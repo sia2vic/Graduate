@@ -6,28 +6,26 @@ import java.util.Set;
 
 public class ResearchFieldMatcher {
 
-    private JapaneseTextAnalyzer analyzer =
-            new JapaneseTextAnalyzer();
+	private JapaneseTextAnalyzer analyzer = new JapaneseTextAnalyzer();
 
-    public List<ResearchField> search(
-            List<ResearchField> fields, String input) {
+	public List<ResearchField> search(
+			List<ResearchField> fields, String input) {
 
-        List<ResearchField> result = new ArrayList<>();
+		List<ResearchField> result = new ArrayList<>();
 
-        Set<String> nouns = analyzer.extractNouns(input);
+		Set<String> nouns = analyzer.extractNouns(input);
 
-        System.out.println("検索語：" + nouns);
+		System.out.println("検索語：" + nouns);
 
-        for (ResearchField field : fields) {
+		for (ResearchField field : fields) {
 
-            Set<String> fieldNouns =
-                    analyzer.extractNouns(field.getNameJa());
+			Set<String> fieldNouns = analyzer.extractNouns(field.getNameJa());
 
-            if (fieldNouns.containsAll(nouns)) {
-                result.add(field);
-            }
-        }
+			if (fieldNouns.containsAll(nouns)) {
+				result.add(field);
+			}
+		}
 
-        return result;
-    }
+		return result;
+	}
 }

@@ -17,35 +17,35 @@ public class ResearchField {
 
 	// Getter
 	public String getNameJa() {
-	    return name_ja;
+		return name_ja;
 	}
 
 	public String getNameEn() {
-	    return name_en;
+		return name_en;
 	}
 
 	public int getUniversityCount() {
-	    return university_count;
+		return university_count;
 	}
 
 	public int getLabCount() {
-	    return lab_count;
+		return lab_count;
 	}
 
 	public long getTotalWorks5y() {
-	    return total_works_5y;
+		return total_works_5y;
 	}
 
 	public long getTotalKakenGrants5y() {
-	    return total_kaken_grants_5y;
+		return total_kaken_grants_5y;
 	}
 
 	public String getUrl() {
-	    return inshihub_url;
+		return inshihub_url;
 	}
 
 	// Setter
 	public void setNameJa(String nameJa) {
-	    this.name_ja = nameJa;
+		this.name_ja = nameJa;
 	}
 }

@@ -7,70 +7,131 @@ import java.util.Set;
 
 public class Recommend {
 
-    private JapaneseTextAnalyzer analyzer = new JapaneseTextAnalyzer();
+	// 同じ研究代表者・大学・所属の課題をまとめて順位付けする
+	public List<LabCandidate> rankingLabs(List<ResearchProject> projects, String field) {
+		List<LabCandidate> labs = new ArrayList<>();
+		Set<String> words = analyzer.extractNouns(field);
+		if (words.isEmpty())
+			return labs;
 
-    // ランキング作成
-    public List<GraduateSchool> ranking(
-            List<GraduateSchool> schools,
-            List<ResearchField> fields) {
+		for (ResearchProject project : projects) {
+			if (project.getResearcher().isBlank() || project.getInstitution().isBlank())
+				continue;
+			LabCandidate found = null;
+			for (LabCandidate lab : labs) {
+				if (lab.isSameResearcher(project)) {
+					found = lab;
+					break;
+				}
+			}
+			if (found == null) {
+				labs.add(new LabCandidate(project));
+			} else {
+				found.addProject(project);
+			}
+		}
 
-        List<GraduateSchool> result = new ArrayList<>(schools);
+		for (LabCandidate lab : labs) {
+			Set<String> projectWords = new HashSet<>();
+			for (ResearchProject project : lab.getProjects()) {
+				projectWords.addAll(analyzer.extractNouns(project.getTitle()));
+				if (project.getKeywords() != null) {
+					for (String keyword : project.getKeywords()) {
+						projectWords.addAll(analyzer.extractNouns(keyword));
+					}
+				}
+			}
+			int score = 0;
+			for (String word : words) {
+				if (projectWords.contains(word))
+					score++;
+			}
+			lab.setScore(score);
+		}
+		// 入力と一致する名詞がない候補を除く
+		for (int i = labs.size() - 1; i >= 0; i--) {
+			if (labs.get(i).getScore() == 0)
+				labs.remove(i);
+		}
+		labs.sort((a, b) -> Integer.compare(b.getScore(), a.getScore()));
+		return labs;
+	}
 
-        result.sort((s1, s2) ->
-                Integer.compare(
-                        getScore(s2, fields),
-                        getScore(s1, fields)
-                )
-        );
+	// 推薦された大学と同じ大学の研究課題を集める
+	public List<ResearchProject> findResearchProjects(
+			GraduateSchool school, List<ResearchProject> projects) {
 
-        return result;
-    }
+		List<ResearchProject> result = new ArrayList<>();
 
-    // 一致数を計算
-    private int getScore(
-            GraduateSchool school,
-            List<ResearchField> fields) {
+		for (ResearchProject project : projects) {
+			if (school.getUniversityName() != null
+					&& !school.getUniversityName().isBlank()
+					&& school.getUniversityName().trim().equals(project.getInstitution().trim())) {
+				result.add(project);
+			}
+		}
 
-        Set<String> targetNouns = new HashSet<>();
+		return result;
+	}
 
-        targetNouns.addAll(
-                analyzer.extractNouns(school.getSubjectName())
-        );
+	private JapaneseTextAnalyzer analyzer = new JapaneseTextAnalyzer();
 
-        if (school.getThemes() != null) {
-            for (GraduateSchool.Theme theme : school.getThemes()) {
-                targetNouns.addAll(
-                        analyzer.extractNouns(theme.getLabel())
-                );
-            }
-        }
+	// ランキング作成
+	public List<GraduateSchool> ranking(
+			List<GraduateSchool> schools,
+			List<ResearchField> fields) {
 
-        int score = 0;
+		List<GraduateSchool> result = new ArrayList<>(schools);
 
-        for (ResearchField field : fields) {
+		result.sort((s1, s2) -> Integer.compare(
+				getScore(s2, fields),
+				getScore(s1, fields)));
 
-            Set<String> fieldNouns =
-                    analyzer.extractNouns(field.getNameJa());
+		return result;
+	}
 
-            for (String noun : fieldNouns) {
-                if (targetNouns.contains(noun)) {
-                    score++;
-                }
-            }
-        }
+	// 一致数を計算
+	private int getScore(
+			GraduateSchool school,
+			List<ResearchField> fields) {
 
-        return score;
-    }
+		Set<String> targetNouns = new HashSet<>();
 
-    // 除外処理
-    public List<GraduateSchool> exclusion(
-            List<GraduateSchool> schools,
-            List<GraduateSchool> excluded) {
+		targetNouns.addAll(
+				analyzer.extractNouns(school.getSubjectName()));
 
-        List<GraduateSchool> result = new ArrayList<>(schools);
+		if (school.getThemes() != null) {
+			for (GraduateSchool.Theme theme : school.getThemes()) {
+				targetNouns.addAll(
+						analyzer.extractNouns(theme.getLabel()));
+			}
+		}
 
-        result.removeAll(excluded);
+		int score = 0;
 
-        return result;
-    }
+		for (ResearchField field : fields) {
+
+			Set<String> fieldNouns = analyzer.extractNouns(field.getNameJa());
+
+			for (String noun : fieldNouns) {
+				if (targetNouns.contains(noun)) {
+					score++;
+				}
+			}
+		}
+
+		return score;
+	}
+
+	// 除外処理
+	public List<GraduateSchool> exclusion(
+			List<GraduateSchool> schools,
+			List<GraduateSchool> excluded) {
+
+		List<GraduateSchool> result = new ArrayList<>(schools);
+
+		result.removeAll(excluded);
+
+		return result;
+	}
 }
